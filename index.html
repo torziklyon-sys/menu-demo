@@ -1,0 +1,404 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="UTF-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1.0, maximum-scale=1.0" />
+  <title>Akwaaba Festive Kitchen — Holiday Pre-Order Menu</title>
+  <style>
+    :root {
+      --bg: #faf6f0;
+      --card: #ffffff;
+      --text: #1f1b18;
+      --muted: #6b6159;
+      --accent: #9b2c2c;
+      --accent-dark: #7d2222;
+      --gold: #c6922b;
+      --gold-soft: #f6ebd4;
+      --green: #1f8a4c;
+      --green-dark: #176d3b;
+      --border: #ebe2d6;
+      --shadow: 0 6px 20px rgba(31, 27, 24, 0.06);
+      --radius: 16px;
+    }
+
+    * { box-sizing: border-box; margin: 0; padding: 0; -webkit-tap-highlight-color: transparent; }
+
+    body {
+      font-family: -apple-system, BlinkMacSystemFont, "Segoe UI", Roboto, Helvetica, Arial, sans-serif;
+      background: var(--bg);
+      color: var(--text);
+      line-height: 1.45;
+      padding-bottom: 110px;
+    }
+
+    .container { max-width: 560px; margin: 0 auto; padding: 0 16px; }
+
+    .demo-bar {
+      background: #1f1b18; color: #f4eadc; font-size: 12px;
+      text-align: center; padding: 8px 12px; letter-spacing: 0.2px;
+    }
+
+    .hero {
+      background: linear-gradient(155deg, #8b2424 0%, #5c1616 100%);
+      color: #fff; padding: 28px 20px 26px;
+      border-bottom-left-radius: 26px; border-bottom-right-radius: 26px;
+      box-shadow: 0 10px 28px rgba(92, 22, 22, 0.18);
+    }
+
+    .hero-inner { max-width: 560px; margin: 0 auto; }
+
+    .status-pill {
+      display: inline-flex; align-items: center; gap: 6px;
+      background: rgba(255, 255, 255, 0.16); backdrop-filter: blur(4px);
+      font-size: 12px; font-weight: 600; padding: 5px 12px;
+      border-radius: 999px; margin-bottom: 14px;
+    }
+
+    .dot { width: 7px; height: 7px; border-radius: 50%; background: #4ade80; }
+    .hero h1 { font-size: 27px; font-weight: 800; letter-spacing: -0.4px; margin-bottom: 6px; }
+    .hero p { font-size: 14px; color: rgba(255, 255, 255, 0.88); max-width: 420px; }
+
+    .hero-meta {
+      display: flex; flex-wrap: wrap; gap: 10px; margin-top: 16px;
+      font-size: 12.5px; color: #fdebd0;
+    }
+    .hero-meta span { background: rgba(0, 0, 0, 0.2); padding: 5px 10px; border-radius: 8px; }
+
+    .info-strip {
+      background: var(--gold-soft); border: 1px solid #ead4a3; color: #5c4311;
+      font-size: 13px; padding: 11px 14px; border-radius: 12px;
+      margin: 16px 0 14px; display: flex; align-items: flex-start; gap: 9px;
+    }
+
+    .tabs { display: flex; gap: 8px; overflow-x: auto; padding: 4px 0 14px; scrollbar-width: none; }
+    .tabs::-webkit-scrollbar { display: none; }
+
+    .tab {
+      border: 1px solid var(--border); background: var(--card); color: var(--muted);
+      font-size: 13.5px; font-weight: 600; padding: 8px 15px; border-radius: 999px;
+      white-space: nowrap; cursor: pointer; transition: all 0.18s ease;
+    }
+    .tab.active {
+      background: var(--accent); color: #fff; border-color: var(--accent);
+      box-shadow: 0 4px 12px rgba(155, 44, 44, 0.22);
+    }
+
+    .menu-grid { display: flex; flex-direction: column; gap: 12px; }
+
+    .item-card {
+      background: var(--card); border: 1px solid var(--border); border-radius: var(--radius);
+      padding: 14px; display: flex; gap: 13px; box-shadow: var(--shadow); align-items: flex-start;
+    }
+
+    .item-emoji {
+      width: 66px; height: 66px; border-radius: 14px; background: #f5ece0;
+      display: flex; align-items: center; justify-content: center; font-size: 32px; flex-shrink: 0;
+    }
+
+    .item-body { flex: 1; min-width: 0; }
+    .item-top { display: flex; justify-content: space-between; align-items: flex-start; gap: 8px; }
+    .item-name { font-size: 15.5px; font-weight: 700; color: var(--text); }
+
+    .badge {
+      font-size: 10.5px; font-weight: 700; text-transform: uppercase; letter-spacing: 0.4px;
+      background: #fdf1f1; color: var(--accent); padding: 3px 7px; border-radius: 6px; white-space: nowrap;
+    }
+    .badge.gold { background: var(--gold-soft); color: #825d12; }
+    .item-desc { font-size: 13px; color: var(--muted); margin-top: 3px; }
+
+    .item-footer { display: flex; justify-content: space-between; align-items: center; margin-top: 11px; }
+    .item-price { font-size: 15.5px; font-weight: 800; color: var(--accent); }
+    .qty-ctrl { display: inline-flex; align-items: center; gap: 8px; }
+
+    .btn-add {
+      background: var(--text); color: #fff; border: none; font-size: 13px;
+      font-weight: 700; padding: 7px 14px; border-radius: 10px; cursor: pointer;
+    }
+    .btn-add:active { transform: scale(0.96); }
+
+    .stepper { display: inline-flex; align-items: center; background: #f5ece0; border-radius: 10px; overflow: hidden; }
+    .stepper button {
+      border: none; background: transparent; width: 32px; height: 32px;
+      font-size: 18px; font-weight: 700; color: var(--accent); cursor: pointer;
+    }
+    .stepper span { min-width: 22px; text-align: center; font-size: 14px; font-weight: 700; }
+
+    .footer-note { margin-top: 24px; text-align: center; font-size: 12.5px; color: var(--muted); padding: 12px 8px; }
+
+    .cart-bar {
+      position: fixed; left: 0; right: 0; bottom: 0;
+      padding: 12px 16px calc(12px + env(safe-area-inset-bottom));
+      background: linear-gradient(to top, rgba(250, 246, 240, 0.98) 70%, rgba(250, 246, 240, 0));
+      z-index: 40; display: none;
+    }
+    .cart-bar.show { display: block; }
+
+    .cart-btn {
+      max-width: 560px; width: 100%; margin: 0 auto; display: flex;
+      justify-content: space-between; align-items: center; background: var(--green);
+      color: #fff; border: none; border-radius: 14px; padding: 14px 18px;
+      font-size: 15px; font-weight: 700; box-shadow: 0 10px 24px rgba(31, 138, 76, 0.28); cursor: pointer;
+    }
+    .cart-count { background: rgba(255, 255, 255, 0.22); padding: 3px 9px; border-radius: 8px; font-size: 13px; margin-right: 8px; }
+
+    .overlay {
+      position: fixed; inset: 0; background: rgba(20, 16, 14, 0.55);
+      z-index: 60; display: none; align-items: flex-end; justify-content: center;
+    }
+    .overlay.open { display: flex; }
+
+    .drawer {
+      background: var(--card); width: 100%; max-width: 560px; max-height: 90vh;
+      border-top-left-radius: 22px; border-top-right-radius: 22px;
+      padding: 20px 18px 24px; overflow-y: auto; animation: slideUp 0.2s ease;
+    }
+    @keyframes slideUp { from { transform: translateY(30px); opacity: 0.7; } to { transform: translateY(0); opacity: 1; } }
+
+    .drawer-header { display: flex; justify-content: space-between; align-items: center; margin-bottom: 14px; }
+    .drawer-header h2 { font-size: 19px; font-weight: 800; }
+    .close-btn { border: none; background: #f2ebe2; width: 34px; height: 34px; border-radius: 50%; font-size: 18px; cursor: pointer; color: var(--text); }
+
+    .summary-box {
+      background: #faf6f0; border: 1px solid var(--border); border-radius: 12px;
+      padding: 12px 14px; margin-bottom: 14px; font-size: 13.5px;
+    }
+    .summary-row { display: flex; justify-content: space-between; padding: 4px 0; }
+    .summary-total {
+      display: flex; justify-content: space-between; border-top: 1px solid var(--border);
+      margin-top: 8px; padding-top: 8px; font-weight: 800; font-size: 15px; color: var(--accent);
+    }
+
+    .toggle-row { display: grid; grid-template-columns: 1fr 1fr; gap: 8px; margin-bottom: 12px; }
+    .toggle-btn {
+      border: 1px solid var(--border); background: #faf6f0; padding: 10px;
+      border-radius: 10px; font-size: 14px; font-weight: 600; cursor: pointer; color: var(--muted);
+    }
+    .toggle-btn.active { border-color: var(--accent); background: #fdf1f1; color: var(--accent); }
+
+    .field { margin-bottom: 11px; }
+    .field label { display: block; font-size: 12.5px; font-weight: 700; margin-bottom: 4px; color: var(--muted); }
+    .field input, .field textarea {
+      width: 100%; border: 1px solid var(--border); border-radius: 10px;
+      padding: 10px 12px; font-size: 14px; font-family: inherit; background: #fff; color: var(--text);
+    }
+    .field input:focus, .field textarea:focus { outline: none; border-color: var(--accent); }
+
+    .wa-submit {
+      width: 100%; border: none; background: var(--green); color: #fff;
+      font-size: 15.5px; font-weight: 700; padding: 14px; border-radius: 12px; cursor: pointer; margin-top: 6px;
+    }
+    .wa-submit:active { background: var(--green-dark); }
+    .pay-note { font-size: 12px; color: var(--muted); text-align: center; margin-top: 10px; }
+    .clear-link { display: inline-block; margin-top: 6px; font-size: 12px; color: var(--accent); background: none; border: none; cursor: pointer; text-decoration: underline; }
+  </style>
+</head>
+<body>
+  <div class="demo-bar">Sample Demo Page — Tap items to try one-tap WhatsApp ordering</div>
+  <header class="hero">
+    <div class="hero-inner">
+      <div class="status-pill"><span class="dot"></span> Taking Holiday Pre-Orders</div>
+      <h1 id="shop-name">Akwaaba Festive Kitchen</h1>
+      <p id="shop-tagline">Fresh homemade holiday trays, small chops &amp; cakes delivered across Accra.</p>
+      <div class="hero-meta">
+        <span id="shop-location">📍 East Legon &amp; Ga East, Accra</span>
+        <span id="shop-deadline">🕒 Order Cutoff: Dec 30, 6 PM</span>
+      </div>
+    </div>
+  </header>
+  <main class="container">
+    <div class="info-strip">
+      <span>💳</span>
+      <div><strong>How ordering works:</strong> Select your items below, tap <em>Review Order</em>, and send your pre-filled message straight to WhatsApp. Payment via MTN MoMo / Telecel Cash upon confirmation.</div>
+    </div>
+    <div class="tabs" id="category-tabs"></div>
+    <section class="menu-grid" id="menu-list"></section>
+    <div class="footer-note">
+      <div id="footer-contact">Questions? Call or WhatsApp: +233 20 000 0000</div>
+      <div style="margin-top:4px;">Menu powered by instant WhatsApp checkout • No app needed</div>
+    </div>
+  </main>
+  <div class="cart-bar" id="cart-bar">
+    <button class="cart-btn" id="open-checkout">
+      <span><span class="cart-count" id="cart-count">0</span>Review Order</span>
+      <span id="cart-total">GH₵ 0</span>
+    </button>
+  </div>
+  <div class="overlay" id="overlay">
+    <div class="drawer" role="dialog" aria-modal="true" aria-label="Order Summary">
+      <div class="drawer-header">
+        <h2>Your Holiday Order</h2>
+        <button class="close-btn" id="close-drawer" aria-label="Close">×</button>
+      </div>
+      <div class="summary-box">
+        <div id="summary-items"></div>
+        <div class="summary-total">
+          <span>Estimated Total</span>
+          <span id="summary-total">GH₵ 0</span>
+        </div>
+        <button class="clear-link" id="clear-cart">Clear cart</button>
+      </div>
+      <div class="toggle-row">
+        <button class="toggle-btn active" id="mode-delivery" type="button">🛵 Delivery</button>
+        <button class="toggle-btn" id="mode-pickup" type="button">🛍️ Pickup</button>
+      </div>
+      <form id="order-form">
+        <div class="field">
+          <label for="cust-name">Your Name</label>
+          <input id="cust-name" type="text" placeholder="e.g. Ama Mensah" required />
+        </div>
+        <div class="field" id="address-field">
+          <label for="cust-address">Delivery Area / Landmark</label>
+          <input id="cust-address" type="text" placeholder="e.g. Madina, near Atomic Junction" required />
+        </div>
+        <div class="field">
+          <label for="cust-date">Preferred Date &amp; Time</label>
+          <input id="cust-date" type="text" placeholder="e.g. Dec 25 at 12:00 PM" required />
+        </div>
+        <div class="field">
+          <label for="cust-note">Notes (optional)</label>
+          <textarea id="cust-note" rows="2" placeholder="Extra spicy, less oil, gift message..."></textarea>
+        </div>
+        <button class="wa-submit" type="submit">Send Order on WhatsApp</button>
+        <div class="pay-note" id="pay-note">Delivery fee is confirmed on WhatsApp based on your location.</div>
+      </form>
+    </div>
+  </div>
+  <script>
+    const SHOP = {
+      name: "Akwaaba Festive Kitchen",
+      tagline: "Fresh homemade holiday trays, small chops & cakes delivered across Accra.",
+      location: "East Legon & Ga East, Accra",
+      deadline: "Order Cutoff: Dec 30, 6 PM",
+      whatsappNumber: "233200000000",
+      displayPhone: "+233 20 000 0000",
+      currency: "GH₵"
+    };
+    const MENU = [
+      { id: 1, category: "Holiday Trays", name: "Family Jollof Fiesta Tray", desc: "Smoky party jollof, 6 spiced chicken pieces, kelewele & coleslaw. Serves 4–5.", price: 380, emoji: "🍛", badge: "Best Seller", badgeType: "red" },
+      { id: 2, category: "Holiday Trays", name: "Fried Rice & Grilled Fish Tray", desc: "Veggie fried rice, whole grilled tilapia, shito & roasted plantain. Serves 3–4.", price: 420, emoji: "🐟", badge: "Festive Pick", badgeType: "gold" },
+      { id: 3, category: "Holiday Trays", name: "Executive Party Combo Tray", desc: "Half jollof, half fried rice, turkey wings, gizzard & salad. Serves 8–10.", price: 750, emoji: "🥘", badge: "Limited", badgeType: "red" },
+      { id: 4, category: "Small Chops", name: "Box of 25 Small Chops", desc: "Spring rolls, samosas, puff-puff, meat pies & spicy chicken bites.", price: 180, emoji: "🥟", badge: "Popular", badgeType: "gold" },
+      { id: 5, category: "Small Chops", name: "Spicy Khebab Platter (15 sticks)", desc: "Beef & chicken suya skewers tossed in fresh onions and pepper mix.", price: 220, emoji: "🍢", badge: "", badgeType: "" },
+      { id: 6, category: "Cakes & Treats", name: "Rich Fruit & Rum Cake (8 inch)", desc: "Moist holiday-spiced cake soaked in warm glaze. Great for gifting.", price: 290, emoji: "🎂", badge: "Gift Favorite", badgeType: "gold" },
+      { id: 7, category: "Cakes & Treats", name: "Box of 12 Festive Cupcakes", desc: "Vanilla, red velvet & chocolate buttercream assortment.", price: 160, emoji: "🧁", badge: "", badgeType: "" },
+      { id: 8, category: "Drinks", name: "Spiced Sobolo (1 Litre)", desc: "Chilled hibiscus drink infused with ginger, pineapple & cloves.", price: 45, emoji: "🥤", badge: "", badgeType: "" },
+      { id: 9, category: "Drinks", name: "Fresh Asana Pack (4 Bottles)", desc: "Caramelized corn drink served chilled — ideal for family meals.", price: 60, emoji: "🧋", badge: "", badgeType: "" }
+    ];
+    const cart = {};
+    let activeCategory = "All";
+    let orderMode = "Delivery";
+    document.title = `${SHOP.name} — Pre-Order Menu`;
+    document.getElementById("shop-name").textContent = SHOP.name;
+    document.getElementById("shop-tagline").textContent = SHOP.tagline;
+    document.getElementById("shop-location").textContent = `📍 ${SHOP.location}`;
+    document.getElementById("shop-deadline").textContent = `🕒 ${SHOP.deadline}`;
+    document.getElementById("footer-contact").textContent = `Questions? Call or WhatsApp: ${SHOP.displayPhone}`;
+    const categories = ["All", ...new Set(MENU.map(item => item.category))];
+    const tabsEl = document.getElementById("category-tabs");
+    const listEl = document.getElementById("menu-list");
+    const cartBar = document.getElementById("cart-bar");
+    const overlay = document.getElementById("overlay");
+    function formatPrice(amount) { return `${SHOP.currency} ${amount.toLocaleString()}`; }
+    function renderTabs() {
+      tabsEl.innerHTML = "";
+      categories.forEach(cat => {
+        const btn = document.createElement("button");
+        btn.className = "tab" + (cat === activeCategory ? " active" : "");
+        btn.textContent = cat;
+        btn.onclick = () => { activeCategory = cat; renderTabs(); renderMenu(); };
+        tabsEl.appendChild(btn);
+      });
+    }
+    function renderMenu() {
+      listEl.innerHTML = "";
+      const filtered = activeCategory === "All" ? MENU : MENU.filter(i => i.category === activeCategory);
+      filtered.forEach(item => {
+        const qty = cart[item.id] || 0;
+        const card = document.createElement("article");
+        card.className = "item-card";
+        card.innerHTML = `
+          <div class="item-emoji" aria-hidden="true">${item.emoji}</div>
+          <div class="item-body">
+            <div class="item-top">
+              <div class="item-name">${item.name}</div>
+              ${item.badge ? `<span class="badge ${item.badgeType === "gold" ? "gold" : ""}">${item.badge}</span>` : ""}
+            </div>
+            <p class="item-desc">${item.desc}</p>
+            <div class="item-footer">
+              <div class="item-price">${formatPrice(item.price)}</div>
+              <div class="qty-ctrl">
+                ${qty === 0
+                  ? `<button class="btn-add" data-add="${item.id}">Add +</button>`
+                  : `<div class="stepper">
+                      <button data-dec="${item.id}" aria-label="Decrease quantity">−</button>
+                      <span>${qty}</span>
+                      <button data-inc="${item.id}" aria-label="Increase quantity">+</button>
+                    </div>`}
+              </div>
+            </div>
+          </div>`;
+        listEl.appendChild(card);
+      });
+      listEl.querySelectorAll("[data-add], [data-inc]").forEach(btn => {
+        btn.onclick = () => { const id = Number(btn.dataset.add || btn.dataset.inc); cart[id] = (cart[id] || 0) + 1; updateAll(); };
+      });
+      listEl.querySelectorAll("[data-dec]").forEach(btn => {
+        btn.onclick = () => { const id = Number(btn.dataset.dec); if (cart[id] > 1) cart[id] -= 1; else delete cart[id]; updateAll(); };
+      });
+    }
+    function getCartTotals() {
+      let count = 0, total = 0; const lines = [];
+      for (const [idStr, qty] of Object.entries(cart)) {
+        const item = MENU.find(m => m.id === Number(idStr));
+        if (!item) continue;
+        count += qty; const lineTotal = item.price * qty; total += lineTotal;
+        lines.push({ item, qty, lineTotal });
+      }
+      return { count, total, lines };
+    }
+    function updateCartBar() {
+      const { count, total } = getCartTotals();
+      document.getElementById("cart-count").textContent = count;
+      document.getElementById("cart-total").textContent = formatPrice(total);
+      cartBar.classList.toggle("show", count > 0);
+    }
+    function renderSummary() {
+      const { lines, total } = getCartTotals();
+      const box = document.getElementById("summary-items");
+      if (lines.length === 0) { overlay.classList.remove("open"); return; }
+      box.innerHTML = lines.map(l => `<div class="summary-row"><span>${l.qty}× ${l.item.name}</span><strong>${formatPrice(l.lineTotal)}</strong></div>`).join("");
+      document.getElementById("summary-total").textContent = formatPrice(total);
+    }
+    function updateAll() { renderMenu(); updateCartBar(); if (overlay.classList.contains("open")) renderSummary(); }
+    document.getElementById("open-checkout").onclick = () => { renderSummary(); overlay.classList.add("open"); };
+    document.getElementById("close-drawer").onclick = () => overlay.classList.remove("open");
+    overlay.onclick = (e) => { if (e.target === overlay) overlay.classList.remove("open"); };
+    document.getElementById("clear-cart").onclick = () => { for (const k of Object.keys(cart)) delete cart[k]; overlay.classList.remove("open"); updateAll(); };
+    const btnDel = document.getElementById("mode-delivery");
+    const btnPick = document.getElementById("mode-pickup");
+    const addrField = document.getElementById("address-field");
+    const addrInput = document.getElementById("cust-address");
+    const payNote = document.getElementById("pay-note");
+    btnDel.onclick = () => { orderMode = "Delivery"; btnDel.classList.add("active"); btnPick.classList.remove("active"); addrField.style.display = "block"; addrInput.required = true; payNote.textContent = "Delivery fee is confirmed on WhatsApp based on your location."; };
+    btnPick.onclick = () => { orderMode = "Pickup"; btnPick.classList.add("active"); btnDel.classList.remove("active"); addrField.style.display = "none"; addrInput.required = false; payNote.textContent = `Pickup location: ${SHOP.location}. Exact pin shared on WhatsApp.`; };
+    document.getElementById("order-form").onsubmit = (e) => {
+      e.preventDefault();
+      const { lines, total } = getCartTotals();
+      if (!lines.length) return;
+      const name = document.getElementById("cust-name").value.trim();
+      const address = addrInput.value.trim();
+      const date = document.getElementById("cust-date").value.trim();
+      const note = document.getElementById("cust-note").value.trim();
+      let message = `Hello ${SHOP.name}! I'd like to place a holiday order:\n\n`;
+      lines.forEach(l => { message += `• ${l.qty}x ${l.item.name} — ${formatPrice(l.lineTotal)}\n`; });
+      message += `\n*Estimated Total:* ${formatPrice(total)}\n*Type:* ${orderMode}\n*Name:* ${name}`;
+      if (orderMode === "Delivery") message += `\n*Area/Landmark:* ${address}`;
+      message += `\n*Preferred Date & Time:* ${date}`;
+      if (note) message += `\n*Notes:* ${note}`;
+      message += `\n\nPlease confirm availability and MoMo payment details. Thank you!`;
+      window.open(`https://wa.me/${SHOP.whatsappNumber}?text=${encodeURIComponent(message)}`, "_blank");
+    };
+    renderTabs(); renderMenu(); updateCartBar();
+  </script>
+</body>
+</html>
